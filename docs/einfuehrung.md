@@ -38,6 +38,35 @@ eine bewusste Entscheidung: Moqli soll einen Anwendungsfall gut abdecken, statt 
 - **Code ist kein Anhängsel.** Der Entwickeln-Modus erzeugt Code für CSS, React (Tailwind oder
   Fluent UI), React Native, SwiftUI und Jetpack Compose, auf Wunsch als ganzes lauffähiges Projekt.
 
+## Im Vergleich mit Figma und Penpot
+
+Figma ist der Maßstab, Penpot die bekannteste offene Alternative. So ordnet sich Moqli ein:
+
+| | Figma | Penpot | Moqli |
+|---|---|---|---|
+| Selbst betreiben | – | ✔ | ✔ |
+| Open Source | – | ✔ MPL-2.0 | ✔ Apache-2.0 |
+| Figma-Dateien (`.fig`) öffnen | ✔ | über Plugin | ✔ direkt und über Plugin |
+| Komponenten, Varianten, Variablen mit Modi | ✔ | ✔ | ✔ |
+| Gemeinsam bearbeiten in Echtzeit | ✔ | ✔ | ✔ |
+| Branches und Zusammenführen | ✔ ab Organization-Tarif | – | ✔ |
+| Prototyp mit Variablen und Bedingungen | ✔ | einfache Interaktionen | ✔ |
+| Code für die Entwicklung | CSS, SwiftUI, Compose; React über Code Connect und Plugins | CSS, HTML, SVG | CSS, React, React Native, SwiftUI, Compose, auch als ganzes Projekt |
+| MCP-Server für KI-Agenten | ✔ | ✔ | ✔ lesend und schreibend, inkl. Verwaltung |
+| KI-Assistent mit eigenem oder lokalem Modell | – | – | ✔ |
+| Barrierefreiheitsprüfung eingebaut | über Plugins | über Plugins | ✔ |
+| Anmeldung per SSO | ✔ ab Organization-Tarif | ✔ | ✔ OIDC, SAML über Keycloak, SCIM |
+| Kosten | je Platz und Monat | kostenlos (selbst betrieben) | kostenlos |
+
+<sub>Stand Ende 2026 nach öffentlich zugänglichen Angaben der Hersteller. Korrekturen gern als Issue.</sub>
+
+**Wo die anderen vorn liegen**, gehört genauso dazu: Figma hat ein riesiges Plugin- und
+Community-Ökosystem, FigJam, Slides und eine ausgereifte Desktop-App. Penpot hat ein Team und eine
+Gemeinschaft dahinter, eine mehrsprachige Oberfläche und Jahre an Betriebserfahrung. Moqli ist ein
+junges Projekt einer einzelnen Person, nur auf Deutsch und auf einen Zweck zugeschnitten:
+Anwendungsoberflächen entwerfen und an die Entwicklung übergeben. Whiteboards, Präsentationen und
+Illustration gehören bewusst nicht dazu.
+
 ## Begriffe
 
 | Begriff | Bedeutung |
@@ -65,5 +94,5 @@ und durch rund 2.400 Unit-Tests und eine Gherkin-Suite für die Oberfläche abge
 - Mehrere Server-Instanzen hinter einem Lastverteiler werden noch nicht unterstützt; ein Server
   bedient aber problemlos ein Team.
 
-Moqli ist Open Source unter der GNU AGPL 3.0. Fehler und Fragen gerne als
+Moqli ist Open Source unter der Apache License 2.0. Fehler und Fragen gerne als
 [Issue auf GitHub](https://github.com/hkiam/moqli/issues).

@@ -63,8 +63,7 @@ Beim ersten Mal vorher `npm ci --prefix docs` ausführen. Ein Push auf `main` ve
 
 ## Beiträge
 
-Moqli steht unter der GNU AGPL 3.0 (AGPL-3.0-or-later). Beiträge werden unter derselben Lizenz
-aufgenommen.
+Moqli steht unter der Apache License 2.0. Beiträge werden unter derselben Lizenz aufgenommen.
 
 Fehlerberichte und Vorschläge sind als Issue willkommen. Bei größeren Änderungen bitte vorher ein
 Issue aufmachen, damit wir die Richtung abstimmen können. Code, Kommentare, Commit-Texte und

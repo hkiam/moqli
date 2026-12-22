@@ -1,0 +1,11 @@
+Moqli
+Copyright 2026 Maik Hofmann
+
+Dieses Produkt enthält Software, die unter der Apache License 2.0 steht (siehe LICENSE).
+
+Fremdbestandteile mit eigenen Lizenzen:
+- Lucide-Symbole (apps/server/src/templates/symbols.json), ISC-Lizenz,
+  Copyright (c) Lucide Icons and Contributors, https://lucide.dev/license
+- Schriften Inter und Roboto (über @expo-google-fonts), SIL Open Font License 1.1
+- Alle weiteren Abhängigkeiten werden über npm bezogen und stehen unter ihren
+  jeweiligen Lizenzen (MIT, BSD, ISC, Apache-2.0 u. a.).

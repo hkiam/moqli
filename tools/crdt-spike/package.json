@@ -1,1 +1,1 @@
-{"name":"@moqli/crdt-spike","version":"0.0.0","license":"AGPL-3.0-or-later","private":true,"type":"module","scripts":{"bench":"tsx src/bench.ts"},"dependencies":{"@moqli/io-figma":"^0.0.0","@moqli/model":"^0.0.0","loro-crdt":"1.17.1","yjs":"13.6.33"}}
+{"name":"@moqli/crdt-spike","version":"0.0.0","license":"Apache-2.0","private":true,"type":"module","scripts":{"bench":"tsx src/bench.ts"},"dependencies":{"@moqli/io-figma":"^0.0.0","@moqli/model":"^0.0.0","loro-crdt":"1.17.1","yjs":"13.6.33"}}
