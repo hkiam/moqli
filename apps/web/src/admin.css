@@ -1,0 +1,24 @@
+/* Zwei-Faktor-Anmeldung (Welle 15.1) */
+.twofactor { gap: 12px; }
+.twofactor-state { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; }
+.twofactor-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.twofactor-icon { font-size: 20px; color: var(--muted); flex: none; }
+.twofactor-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.twofactor-keys { margin: 0; }
+.totp-qr { display: flex; justify-content: center; }
+.totp-secret { user-select: all; word-break: break-all; }
+.recovery-codes { list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.recovery-codes code { font-size: 14px; letter-spacing: 0.04em; }
+.auth-card.wide { width: min(560px, 100%); }
+.twofactor-links .link-button { display: inline; background: none; border: 0; padding: 0; min-width: 0; height: auto; color: var(--colorBrandForeground1); font: inherit; cursor: pointer; box-shadow: none; }
+.twofactor-links .link-button:hover { text-decoration: underline; }
+
+/* Verwaltung: Reitergruppen und Anmeldedienste (Welle 15.2) */
+.admin-subtabs { margin: -4px 0 16px; border-bottom: 1px solid var(--line); }
+.auth-config { display: grid; gap: 20px; max-width: 860px; }
+.auth-config section { display: grid; gap: 8px; }
+.auth-config h3 { margin: 0; }
+.config-list { display: grid; grid-template-columns: minmax(140px, max-content) minmax(0, 1fr); gap: 6px 16px; margin: 0; align-items: center; }
+.config-list dt { color: var(--muted); }
+.config-list dd { margin: 0; display: flex; align-items: center; gap: 4px; min-width: 0; }
+.config-list dd code { word-break: break-all; }

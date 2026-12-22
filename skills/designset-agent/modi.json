@@ -1,0 +1,9 @@
+{
+  "$kommentar": "Welche Referenzen der MCP-Prompt designset-agent je Argument modus an SKILL.md anhängt. Ohne modus gilt standard. Alle Referenzen sind zusätzlich als MCP-Resources skill://designset-agent/<pfad> lesbar.",
+  "standard": "sichten-bauen",
+  "modi": {
+    "sichten-bauen": { "titel": "Screens, Dialoge und Klickprototypen aus Bibliothekskomponenten bauen", "referenzen": ["references/sichten-bauen.md", "references/moqli-lesen.md"] },
+    "lesen": { "titel": "Struktur, Maße, Texte, Variablen und Prototyp eines Entwurfs genau lesen", "referenzen": ["references/moqli-lesen.md"] },
+    "umsetzung-pruefen": { "titel": "Eine Code-Umsetzung gegen den Entwurf messen", "referenzen": ["references/umsetzung-pruefen.md", "references/moqli-lesen.md"] }
+  }
+}

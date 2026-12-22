@@ -1,0 +1,13 @@
+{
+  "id": "de.moqli.beispiel.nummerieren",
+  "name": "Ebenen nummerieren",
+  "version": "1.0",
+  "description": "Benennt die ausgewählten Ebenen nach einem Muster um (z. B. „Karte 1“, „Karte 2“) und merkt sich das Muster.",
+  "api": 1,
+  "main": "code.js",
+  "permissions": ["write"],
+  "menu": [
+    { "name": "Nummerieren …", "command": "dialog" },
+    { "name": "Auswahl zählen", "command": "count" }
+  ]
+}

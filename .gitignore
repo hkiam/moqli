@@ -1,0 +1,20 @@
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+.DS_Store
+# Testkorpus: echte Design-Dateien, nicht einchecken
+corpus/
+# Eigene Figma-Dateien nicht einchecken
+testdata/*.fig
+data/
+apps/web/public/code-runtime.js
+# Stand für die Versionsanzeige (tools/build-info.mjs)
+build-info.json
+
+# lokale Werkzeugeinstellungen (Serena)
+.serena/
+
+# Dokumentation (VitePress)
+docs/.vitepress/dist/
+docs/.vitepress/cache/

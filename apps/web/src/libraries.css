@@ -1,0 +1,47 @@
+/* Bibliotheks-Updates prüfen (Welle 9.3) und Bibliotheksanalyse (Welle 9.4) */
+.libupd-group h4 { margin: 12px 0 4px; font-size: 12px; }
+.libupd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.libupd-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px; border-radius: 4px; font-size: 12px; }
+.libupd-list li:hover { background: var(--colorNeutralBackground1Hover); }
+.libupd-list li.removed .libupd-name strong { text-decoration: line-through; }
+.libupd-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.libupd-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.libupd-compare { display: flex; align-items: center; gap: 6px; }
+.libupd-arrow { color: var(--colorNeutralForeground3); }
+.libupd-pane { display: flex; align-items: center; justify-content: center; min-width: 96px; max-width: 200px; min-height: 40px; padding: 2px 4px; border-radius: 4px; background: var(--panel-2, var(--colorNeutralBackground3)); }
+.libupd-thumb { display: block; max-width: 96px; max-height: 56px; min-width: 24px; min-height: 24px; }
+.libupd-values { flex-direction: column; align-items: flex-start; gap: 1px; }
+.libupd-value { display: flex; align-items: center; gap: 4px; font-size: 11px; white-space: nowrap; }
+.libupd-value small { min-width: 40px; }
+.libupd-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--colorNeutralStroke1); }
+.libupd-swatch.big { width: 20px; height: 20px; }
+.libupd-swatch.gradient { background: linear-gradient(135deg, #999, #eee); }
+.libupd-paints { display: flex; align-items: center; gap: 4px; }
+.libupd-text { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.libupd-actions { margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+
+.libupd-readonly { border-left: 3px solid var(--colorPaletteYellowBorder2, #c90); padding-left: 8px; }
+
+.libstats-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+/* Stand der Analyse (Welle 17.2) */
+.libstats-fresh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+.libstats-pending { display: inline-flex; align-items: center; gap: 4px; }
+.libstats-kpi { padding: 8px; border-radius: 6px; background: var(--panel-2, var(--colorNeutralBackground3)); }
+.libstats-kpi strong { display: block; font-size: 18px; }
+.libstats-kpi small { color: var(--colorNeutralForeground3); }
+.libstats-chart { display: flex; align-items: flex-end; gap: 3px; height: 80px; margin: 4px 0; padding: 0 2px; border-bottom: 1px solid var(--colorNeutralStroke2); }
+.libstats-bar { flex: 1 1 0; min-width: 6px; background: var(--colorBrandBackground); border-radius: 2px 2px 0 0; position: relative; }
+.libstats-bar.detached { background: var(--colorPaletteDarkOrangeBackground3, #d83); }
+.libstats-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--colorNeutralForeground3); }
+.libstats-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.libstats-table th, .libstats-table td { text-align: left; padding: 2px 6px; border-bottom: 1px solid var(--colorNeutralStroke3); }
+.libstats-table td.num, .libstats-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.libstats-files { color: var(--colorNeutralForeground3); font-size: 11px; }
+.libstats-bar { display: flex; justify-content: center; }
+.libstats-pub { position: absolute; top: -12px; font-size: 8px; color: var(--colorPaletteGreenForeground1, #2a7); }
+.libstats-chart { margin-top: 14px; }
+.libstats-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.libstats-top .lib-comps { grid-template-columns: 1fr; }
+.libstats .fui-TabList { margin: 4px 0; flex-wrap: wrap; }
+/* schmales Seitenpanel: Reiter umbrechen statt waagerecht zu scrollen */
+.dock-body.libraries > .fui-TabList { flex-wrap: wrap; }

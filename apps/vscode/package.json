@@ -1,0 +1,71 @@
+{
+  "name": "moqli-vscode",
+  "displayName": "Moqli",
+  "description": "Designs aus Moqli in VS Code: Frames „Bereit für Entwicklung“, Ebenen untersuchen (Maße, Stile, Code, Assets), Änderungen seit dem Status, Annotationen, Code erzeugen, Status setzen und Code verknüpfen – über den MCP-Server von Moqli.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "moqli",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "configuration": {
+      "title": "Moqli",
+      "properties": {
+        "moqli.serverUrl": { "type": "string", "default": "http://localhost:5173", "description": "Adresse des Moqli-Servers (wie im Browser)" },
+        "moqli.repository": { "type": "string", "default": "", "description": "Repository für Code-Links, z. B. github.com/firma/app" },
+        "moqli.refreshMinutes": { "type": "number", "default": 5, "minimum": 0, "description": "Aktualisierung in Minuten (0 = nur von Hand)" },
+        "moqli.assetFolder": { "type": "string", "default": "assets", "description": "Ordner im Arbeitsbereich, in den „Ebene untersuchen“ Assets vorschlägt" }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [{ "id": "moqli", "title": "Moqli", "icon": "media/moqli.svg" }]
+    },
+    "views": {
+      "moqli": [{ "id": "moqli.devItems", "name": "Für Entwicklung" }]
+    },
+    "viewsWelcome": [
+      { "view": "moqli.devItems", "contents": "Mit Moqli verbinden:\n[Zugriffstoken setzen](command:moqli.setToken)" }
+    ],
+    "commands": [
+      { "command": "moqli.setToken", "title": "Zugriffstoken setzen", "category": "Moqli", "icon": "$(key)" },
+      { "command": "moqli.clearToken", "title": "Zugriffstoken entfernen", "category": "Moqli" },
+      { "command": "moqli.refresh", "title": "Aktualisieren", "category": "Moqli", "icon": "$(refresh)" },
+      { "command": "moqli.filter", "title": "Anzeigen …", "category": "Moqli", "icon": "$(filter)" },
+      { "command": "moqli.showDetails", "title": "Details und Änderungen", "category": "Moqli", "icon": "$(info)" },
+      { "command": "moqli.openInBrowser", "title": "Im Viewer öffnen", "category": "Moqli", "icon": "$(link-external)" },
+      { "command": "moqli.generateCode", "title": "Code erzeugen", "category": "Moqli", "icon": "$(code)" },
+      { "command": "moqli.setStatus", "title": "Status setzen …", "category": "Moqli", "icon": "$(check)" },
+      { "command": "moqli.linkActiveFile", "title": "Mit geöffneter Datei verknüpfen", "category": "Moqli", "icon": "$(link)" },
+      { "command": "moqli.openCode", "title": "Verknüpften Code öffnen", "category": "Moqli", "icon": "$(go-to-file)" },
+      { "command": "moqli.inspect", "title": "Ebene untersuchen …", "category": "Moqli", "icon": "$(inspect)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "moqli.filter", "when": "view == moqli.devItems", "group": "navigation@1" },
+        { "command": "moqli.refresh", "when": "view == moqli.devItems", "group": "navigation@2" },
+        { "command": "moqli.inspect", "when": "view == moqli.devItems", "group": "navigation@0" },
+        { "command": "moqli.setToken", "when": "view == moqli.devItems", "group": "z" }
+      ],
+      "view/item/context": [
+        { "command": "moqli.generateCode", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "inline@1" },
+        { "command": "moqli.openInBrowser", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "inline@2" },
+        { "command": "moqli.inspect", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "1@0" },
+        { "command": "moqli.showDetails", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "1@1" },
+        { "command": "moqli.setStatus", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "1@2" },
+        { "command": "moqli.linkActiveFile", "when": "view == moqli.devItems && viewItem =~ /^item/", "group": "2@1" },
+        { "command": "moqli.openCode", "when": "view == moqli.devItems && viewItem == item-linked", "group": "2@2" }
+      ],
+      "commandPalette": [
+        { "command": "moqli.showDetails", "when": "false" },
+        { "command": "moqli.openInBrowser", "when": "false" },
+        { "command": "moqli.generateCode", "when": "false" },
+        { "command": "moqli.setStatus", "when": "false" },
+        { "command": "moqli.linkActiveFile", "when": "false" },
+        { "command": "moqli.openCode", "when": "false" }
+      ]
+    }
+  }
+}

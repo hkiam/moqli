@@ -1,0 +1,11 @@
+/* „Mit mir geteilt“ (Welle 17.2): Listenansicht wie der Dateibrowser, Spalten Name, geteilt von, geteilt am, Rolle */
+.shared-list .shared-row { grid-template-columns: 48px minmax(180px, 2fr) minmax(120px, 1fr) minmax(100px, 0.8fr) minmax(110px, 0.8fr) 72px; }
+.shared-col-name { display: grid; min-width: 0; }
+.shared-col-name small { font-size: var(--fontSizeBase100); }
+.shared-col-role { display: inline-flex; align-items: center; }
+.shared-folder { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font-size: 18px; }
+.shared-search { width: 260px; max-width: 100%; }
+@media (max-width: 720px) {
+  .shared-list .shared-row { grid-template-columns: 40px minmax(0, 1fr) minmax(80px, auto) 72px; }
+  .shared-col-sharedBy, .shared-col-sharedAt { display: none; }
+}

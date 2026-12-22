@@ -1,0 +1,120 @@
+# Moqli mit PostgreSQL und S3-kompatiblem Speicher (SeaweedFS).
+#
+#   docker compose up -d --build        → http://127.0.0.1:4800 (beim ersten Aufruf einrichten)
+#
+# Einzelcontainer ohne externe Dienste (eingebettetes PostgreSQL, Dateien im Volume):
+#   docker run -d -p 127.0.0.1:4800:4800 -v moqli-data:/data moqli:dev
+#
+# SSO mit Entra ID: Variablen unten einkommentieren, siehe docs/07-phase1-stand.md.
+# SSO und SAML über Keycloak (Profil „sso“, Realm „moqli“ wird beim ersten Start angelegt):
+#   in .env: MOQLI_OIDC=keycloak, MOQLI_KEYCLOAK_SECRET=<zufällig>, KEYCLOAK_ADMIN_PASSWORD=<zufällig>,
+#            MOQLI_OIDC_ALLOW_INSECURE=1 (nur ohne TLS zum Ausprobieren)
+#   docker compose --profile sso up -d   → Moqli http://localhost:4800, Keycloak http://localhost:8180/admin
+#   SAML-Anbieter einbinden: docs/07-phase1-stand.md, Abschnitt „SAML über Keycloak“
+# KI im Editor mit lokalem Modell (nichts verlässt den Server):
+#   docker compose --profile ai up -d && docker compose exec ollama ollama pull <modell>
+#   und die MOQLI_AI_*-Zeilen unten einkommentieren (Modelle: docs/07-phase1-stand.md).
+# Zielbild mit getrennten Diensten (api, sync, mcp, worker): docs/04-architektur.md
+name: moqli
+services:
+  moqli:
+    build: .
+    image: moqli:dev
+    environment:
+      DATABASE_URL: postgres://moqli:moqli-dev@postgres:5432/moqli
+      MOQLI_S3_ENDPOINT: http://s3:8333
+      MOQLI_S3_BUCKET: moqli
+      MOQLI_S3_ACCESS_KEY: moqli
+      MOQLI_S3_SECRET_KEY: moqli-dev
+      # MOQLI_PUBLIC_URL: https://moqli.example.org
+      # MOQLI_OIDC: entra
+      # MOQLI_OIDC_ENTRA_ISSUER: https://login.microsoftonline.com/<tenant-id>/v2.0
+      # MOQLI_OIDC_ENTRA_CLIENT_ID: <application-id>
+      # MOQLI_OIDC_ENTRA_CLIENT_SECRET: <secret>
+      # Keycloak (Profil „sso“): nur aktiv, wenn MOQLI_OIDC „keycloak“ enthält. Der Browser nutzt die öffentliche
+      # Adresse (Issuer), Moqli selbst erreicht Keycloak im Container-Netz (Discovery, Token, Schlüssel).
+      MOQLI_OIDC: ${MOQLI_OIDC:-}
+      MOQLI_OIDC_KEYCLOAK_NAME: ${MOQLI_KEYCLOAK_NAME:-Firmenkonto}
+      MOQLI_OIDC_KEYCLOAK_ISSUER: ${KC_PUBLIC_URL:-http://localhost:8180}/realms/moqli
+      MOQLI_OIDC_KEYCLOAK_DISCOVERY_URL: http://keycloak:8080/realms/moqli
+      MOQLI_OIDC_KEYCLOAK_CLIENT_ID: moqli
+      MOQLI_OIDC_KEYCLOAK_CLIENT_SECRET: ${MOQLI_KEYCLOAK_SECRET:-}
+      # Direkt zum SAML-Anbieter statt zur Keycloak-Anmeldeseite, z. B. kc_idp_hint=firma
+      MOQLI_OIDC_KEYCLOAK_AUTH_PARAMS: ${MOQLI_KEYCLOAK_AUTH_PARAMS:-}
+      MOQLI_OIDC_ALLOW_INSECURE: ${MOQLI_OIDC_ALLOW_INSECURE:-}
+      # MOQLI_AI_BASE_URL: http://ollama:11434/v1
+      # MOQLI_AI_MODEL: <modell>
+      # MOQLI_AI_TIMEOUT_SECONDS: "180"
+    # Ohne vorgeschalteten Proxy mit TLS nur lokal veröffentlichen
+    ports: ["127.0.0.1:${MOQLI_PORT:-4800}:4800"]
+    volumes: [moqlidata:/data]
+    depends_on:
+      postgres: { condition: service_healthy }
+      s3: { condition: service_started }
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: moqli
+      POSTGRES_PASSWORD: moqli-dev
+      POSTGRES_DB: moqli
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U moqli"], interval: 5s, retries: 10 }
+    restart: unless-stopped
+
+  # S3-kompatibler Objektspeicher für Quelldateien, Bilder, Vorschaubilder, später Snapshots und Backups
+  s3:
+    image: chrislusf/seaweedfs:3.80
+    command: server -dir=/data -s3 -s3.port=8333 -master.volumeSizeLimitMB=1024
+    volumes: [s3data:/data]
+    restart: unless-stopped
+
+  # Anmeldedienst für SSO: OIDC für Moqli, vermittelt SAML-Anbieter (Entra ID, ADFS, Shibboleth …).
+  # start-dev mit eingebauter Datenbank zum Ausprobieren; für den Betrieb „start“ mit PostgreSQL und TLS.
+  keycloak:
+    profiles: ["sso"]
+    image: quay.io/keycloak/keycloak:26.0.7
+    # Ohne Geheimnisse nicht starten (Prüfung im Container, damit „docker compose up“ ohne Profil nicht scheitert)
+    entrypoint: ["/bin/bash", "-c", "[ -n \"$$MOQLI_KEYCLOAK_SECRET\" ] && [ -n \"$$KC_BOOTSTRAP_ADMIN_PASSWORD\" ] || { echo 'MOQLI_KEYCLOAK_SECRET und KEYCLOAK_ADMIN_PASSWORD in .env setzen' >&2; exit 1; }; exec /opt/keycloak/bin/kc.sh start-dev --import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-}
+      KC_HOSTNAME: ${KC_PUBLIC_URL:-http://localhost:8180}
+      # Moqli ruft Token und Schlüssel über http://keycloak:8080 ab
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      # für den Realm-Import (deploy/keycloak/moqli-realm.json)
+      MOQLI_KEYCLOAK_SECRET: ${MOQLI_KEYCLOAK_SECRET:-}
+      MOQLI_PUBLIC_URL: ${MOQLI_PUBLIC_URL:-http://localhost:4800}
+      MOQLI_INTERNAL_URL: ${MOQLI_INTERNAL_URL:-http://moqli:4800}
+    ports: ["127.0.0.1:8180:8080"]
+    volumes:
+      - ./deploy/keycloak/moqli-realm.json:/opt/keycloak/data/import/moqli-realm.json:ro
+      - kcdata:/opt/keycloak/data
+    restart: on-failure:3
+
+  # Lokales KI-Modell (Ollama, OpenAI-kompatible API) – nur intern erreichbar, kein Port nach außen
+  ollama:
+    profiles: ["ai"]
+    image: ollama/ollama:0.40.13
+    environment:
+      # Größerer Kontext als Ollamas Standard, sonst schneidet Ollama große Auswahlen still ab
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_KEEP_ALIVE: "30m"
+    volumes: [ollama:/root/.ollama]
+    restart: unless-stopped
+    # Mit NVIDIA-GPU (Linux, NVIDIA Container Toolkit):
+    # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+
+  # Für mehrere Moqli-Instanzen (Präsenz, Ereignisse) – ab Iteration 3
+  valkey:
+    profiles: ["scale"]
+    image: valkey/valkey:8
+    ports: ["127.0.0.1:6379:6379"]
+
+volumes:
+  kcdata:
+  ollama:
+  moqlidata:
+  pgdata:
+  s3data:

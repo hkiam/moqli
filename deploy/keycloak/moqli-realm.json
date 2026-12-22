@@ -1,0 +1,53 @@
+{
+  "realm": "moqli",
+  "displayName": "Moqli",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "groups": [
+    { "name": "moqli-design" }
+  ],
+  "clients": [
+    {
+      "clientId": "moqli",
+      "name": "Moqli",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${MOQLI_KEYCLOAK_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": false,
+      "rootUrl": "${MOQLI_PUBLIC_URL:http://localhost:4800}",
+      "baseUrl": "/",
+      "redirectUris": ["${MOQLI_PUBLIC_URL:http://localhost:4800}/api/auth/oidc/keycloak/callback"],
+      "webOrigins": ["${MOQLI_PUBLIC_URL:http://localhost:4800}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${MOQLI_PUBLIC_URL:http://localhost:4800}/login",
+        "backchannel.logout.url": "${MOQLI_INTERNAL_URL:http://moqli:4800}/api/auth/oidc/keycloak/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

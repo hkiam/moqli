@@ -1,0 +1,25 @@
+{
+  "alias": "firma",
+  "displayName": "Firma (SAML)",
+  "providerId": "saml",
+  "enabled": true,
+  "trustEmail": true,
+  "storeToken": false,
+  "firstBrokerLoginFlowAlias": "first broker login",
+  "config": {
+    "entityId": "KC_PUBLIC_URL/realms/moqli",
+    "idpEntityId": "KC_PUBLIC_URL/realms/firma",
+    "singleSignOnServiceUrl": "KC_PUBLIC_URL/realms/firma/protocol/saml",
+    "singleLogoutServiceUrl": "KC_PUBLIC_URL/realms/firma/protocol/saml",
+    "nameIDPolicyFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+    "principalType": "SUBJECT",
+    "postBindingResponse": "true",
+    "postBindingAuthnRequest": "true",
+    "postBindingLogout": "true",
+    "wantAuthnRequestsSigned": "false",
+    "validateSignature": "true",
+    "signingCertificate": "FIRMA_CERT",
+    "syncMode": "FORCE",
+    "backchannelSupported": "false"
+  }
+}

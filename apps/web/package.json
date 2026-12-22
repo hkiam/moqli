@@ -1,0 +1,37 @@
+{
+  "name": "@moqli/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-code-runtime.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-code-runtime.mjs",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "9.75.1",
+    "@fluentui/react-icons": "2.0.345",
+    "@moqli/io-code": "^0.0.0",
+    "@moqli/io-figma": "^0.0.0",
+    "@moqli/model": "^0.0.0",
+    "@moqli/render": "^0.0.0",
+    "@moqli/text": "*",
+    "canvaskit-wasm": "^0.42.0",
+    "fflate": "^0.8.3",
+    "jspdf": "^4.2.1",
+    "qrcode-generator": "2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sucrase": "3.35.1",
+    "svg2pdf.js": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "vite": "^8.3.8"
+  }
+}

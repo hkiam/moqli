@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<style>
+  body { font: 12px system-ui, sans-serif; margin: 16px; color: #222; }
+  h2 { font-size: 13px; margin: 0 0 6px; }
+  section { margin-bottom: 16px; }
+  button { margin-top: 8px; padding: 6px 12px; }
+  progress { width: 100%; }
+  .muted { color: #666; }
+  ul { margin: 6px 0 0; padding-left: 18px; max-height: 80px; overflow: auto; }
+</style>
+<section>
+  <h2>Aus Moqli importieren</h2>
+  <div class="muted">In Moqli: Datei → „Für Figma exportieren“ (*.moqli-figma.json). Die Seiten werden neu angelegt.</div>
+  <input id="file" type="file" accept=".json,application/json">
+</section>
+<section>
+  <h2>Referenzen für Moqli</h2>
+  <div class="muted">Auswahl (oder alle obersten Frames) als PNG mit Variablen für den Treue-Prüfstand.</div>
+  <button id="refs">Referenzen exportieren</button>
+</section>
+<p id="status" class="muted"></p>
+<progress id="bar" value="0" max="1" hidden></progress>
+<ul id="warnings" hidden></ul>
+<a id="download" hidden><button>JSON herunterladen</button></a>
+<button id="close">Schließen</button>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const status = $("status"), bar = $("bar"), download = $("download"), list = $("warnings");
+  const send = (msg) => parent.postMessage({ pluginMessage: msg }, "*");
+  $("close").onclick = () => send({ type: "close" });
+  $("refs").onclick = () => { status.textContent = "Export läuft …"; bar.hidden = false; send({ type: "export-refs" }); };
+  $("file").onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    status.textContent = `Lese ${f.name} …`;
+    send({ type: "import", json: await f.text() });
+  };
+  onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === "progress") {
+      bar.max = msg.total; bar.value = msg.done;
+      status.textContent = `Exportiere ${msg.done + 1}/${msg.total}: ${msg.name}`;
+    } else if (msg.type === "done") {
+      bar.value = bar.max;
+      const blob = new Blob([msg.json], { type: "application/json" });
+      download.href = URL.createObjectURL(blob);
+      download.download = msg.fileName;
+      download.hidden = false;
+      status.textContent = `Fertig: ${msg.fileName}`;
+    } else if (msg.type === "status") status.textContent = msg.text;
+    else if (msg.type === "idle") { status.textContent = ""; bar.hidden = true; }
+    else if (msg.type === "failed") status.textContent = `Fehler: ${msg.error}`;
+    else if (msg.type === "imported") {
+      const r = msg.report;
+      status.textContent = `Importiert: ${r.pages} Seite(n), ${r.nodes} Ebenen, ${r.instances} Instanzen, ${r.images} Bilder, ${r.variables} Variablen, ${r.styles} Stile.`;
+      list.innerHTML = "";
+      for (const w of r.warnings) { const li = document.createElement("li"); li.textContent = w; list.appendChild(li); }
+      list.hidden = !r.warnings.length;
+    }
+  };
+</script>
+</html>

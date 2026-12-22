@@ -1,0 +1,45 @@
+{
+  "name": "moqli",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/start.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "fig:dump": "tsx packages/io-figma/src/cli/dump.ts",
+    "fig:render": "tsx packages/render/src/cli/render.ts",
+    "fidelity": "tsx tools/fidelity/src/cli.ts",
+    "fidelity:refs": "tsx tools/fidelity/src/import-refs.ts",
+    "bigfile:gen": "tsx tools/bigfile/generate.ts",
+    "bigfile:bench": "node --max-old-space-size=12000 --import tsx tools/bigfile/bench.ts",
+    "corpus": "NODE_OPTIONS=--max-old-space-size=8192 tsx tools/fidelity/src/corpus.ts",
+    "plugin:build": "npm run build -w @moqli/figma-plugin",
+    "plugin:typecheck": "npm run typecheck -w @moqli/figma-plugin",
+    "server": "tsx apps/server/src/main.ts",
+    "dev:server": "tsx watch apps/server/src/main.ts",
+    "moqli": "tsx apps/server/src/cli.ts",
+    "e2e": "npm test -w @moqli/e2e",
+    "e2e:smoke": "npm run test:smoke -w @moqli/e2e",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "dompurify": "3.4.17"
+  },
+  "description": "Selbst gehostetes Werkzeug für App-Design mit Figma-Import, gemeinsamem Bearbeiten, Code-Erzeugung und MCP-Schnittstelle für KI-Agenten"
+}

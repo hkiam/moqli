@@ -1,0 +1,34 @@
+/* Dev Mode – Inspektor (Welle 14.1): Box-Modell, Einheiten, Annotationskategorien */
+.unit-switch { display: flex; align-items: center; gap: 6px; padding: 0 12px 6px; flex-wrap: wrap; }
+.unit-switch .fui-Select { min-width: 0; width: 132px; }
+.unit-switch .rem-base { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.unit-switch .rem-base .fui-SpinButton { width: 64px; }
+
+.box-model { padding: 4px 12px 10px; font: 11px/1.2 var(--mono); }
+.box-ring { position: relative; border: 1px dashed var(--line-strong); border-radius: 4px; padding: 2px 3px; display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+.box-ring.parent { border-color: #f24822; background: rgba(242, 72, 34, 0.05); }
+.box-ring.border { border-style: solid; border-color: #ffa629; background: rgba(255, 166, 41, 0.08); }
+.box-ring.padding { border-color: #14ae5c; background: rgba(20, 174, 92, 0.08); }
+.box-ring.empty { background: transparent; opacity: 0.85; }
+.box-ring.empty > .box-v, .box-ring.empty > .box-mid > .box-v { color: var(--muted); }
+.box-label { font: 10px/1.3 Inter, system-ui, sans-serif; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.box-v { color: var(--text); padding: 1px 2px; min-width: 22px; font-size: 10.5px; }
+.box-mid { display: flex; align-items: center; gap: 4px; }
+.box-mid > .box-v { flex: 0 0 auto; min-width: 14px; max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.box-content > span { white-space: nowrap; }
+.box-mid > .box-ring, .box-mid > .box-content { flex: 1; min-width: 0; margin: 1px 0; }
+.box-content { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 4px; min-width: 64px; border: 1px solid #0d99ff; background: rgba(13, 153, 255, 0.1); border-radius: 3px; padding: 8px 4px; color: var(--text); font-weight: 600; }
+
+.ann-cat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 8px; color: #fff; background: var(--cat, #8764b8); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ann-cat.none { color: var(--muted); background: transparent; border: 1px dashed var(--line-strong); }
+.annotation-list > li[style] { border-left-color: var(--cat); }
+.ann-filter { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
+.ann-filter button { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 10px; padding: 0 8px; font: 11px/18px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.ann-filter button[aria-pressed="true"] { border-color: var(--cat, var(--accent)); background: color-mix(in srgb, var(--cat, var(--accent)) 16%, transparent); }
+.ann-filter button i { width: 8px; height: 8px; border-radius: 50%; background: var(--cat); display: inline-block; }
+.ann-cats-manage { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.ann-cats-manage .row { align-items: center; }
+.ann-cats-manage input[type="color"] { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: none; cursor: pointer; }
+.link-plain { border: 0; background: none; padding: 0; margin: 0 0 2px; cursor: pointer; display: inline-flex; max-width: 100%; }
+.link-plain:focus-visible { outline: 2px solid var(--focus); border-radius: 8px; }
+.form .ann-cat-select select { padding-top: 0; padding-bottom: 0; font-size: 12px; }

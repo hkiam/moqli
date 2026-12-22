@@ -1,0 +1,36 @@
+{
+  "realm": "firma",
+  "displayName": "Firma (SAML-Beispiel)",
+  "enabled": true,
+  "sslRequired": "external",
+  "groups": [
+    { "name": "design" }
+  ],
+  "clients": [
+    {
+      "clientId": "KC_PUBLIC_URL/realms/moqli",
+      "name": "Moqli über Keycloak",
+      "enabled": true,
+      "protocol": "saml",
+      "frontchannelLogout": true,
+      "redirectUris": ["KC_PUBLIC_URL/realms/moqli/broker/firma/endpoint*"],
+      "attributes": {
+        "saml_name_id_format": "email",
+        "saml.force.name.id.format": "true",
+        "saml.authnstatement": "true",
+        "saml.server.signature": "true",
+        "saml.assertion.signature": "true",
+        "saml.client.signature": "false",
+        "saml.signature.algorithm": "RSA_SHA256",
+        "saml_assertion_consumer_url_post": "KC_PUBLIC_URL/realms/moqli/broker/firma/endpoint",
+        "saml_single_logout_service_url_post": "KC_PUBLIC_URL/realms/moqli/broker/firma/endpoint"
+      },
+      "protocolMappers": [
+        { "name": "email", "protocol": "saml", "protocolMapper": "saml-user-property-mapper", "config": { "user.attribute": "email", "attribute.name": "email", "attribute.nameformat": "Basic" } },
+        { "name": "firstName", "protocol": "saml", "protocolMapper": "saml-user-property-mapper", "config": { "user.attribute": "firstName", "attribute.name": "firstName", "attribute.nameformat": "Basic" } },
+        { "name": "lastName", "protocol": "saml", "protocolMapper": "saml-user-property-mapper", "config": { "user.attribute": "lastName", "attribute.name": "lastName", "attribute.nameformat": "Basic" } },
+        { "name": "groups", "protocol": "saml", "protocolMapper": "saml-group-membership-mapper", "config": { "attribute.name": "groups", "attribute.nameformat": "Basic", "full.path": "false", "single": "false" } }
+      ]
+    }
+  ]
+}

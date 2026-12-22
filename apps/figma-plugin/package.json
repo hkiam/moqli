@@ -1,0 +1,14 @@
+{
+  "name": "@moqli/figma-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.142.0",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "esbuild src/code.ts --bundle --target=es2017 --outfile=dist/code.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

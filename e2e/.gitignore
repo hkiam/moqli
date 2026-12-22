@@ -1,0 +1,5 @@
+.data/
+.auth/
+.features-gen/
+reports/
+node_modules/

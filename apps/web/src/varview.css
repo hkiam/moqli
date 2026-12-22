@@ -1,0 +1,65 @@
+/* Variablen als Vollbildansicht (Welle 9.1): Kopf, Collections und Gruppenbaum links, Tabelle rechts */
+.varview { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--panel); color: var(--colorNeutralForeground1); outline: none; font-size: 12px; }
+.varview-head { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); flex: none; }
+.varview-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.varview-search { width: min(360px, 40vw); }
+.varview .spacer { flex: 1; }
+.varview-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; }
+.varview-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--colorNeutralBackground2); }
+.varview-side-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 12px; font-weight: 600; color: var(--colorNeutralForeground2); }
+.varview-side .var-collections { flex: 1; border-right: none; padding: 0 6px 8px; }
+.varview-side .var-collections > button { display: block; width: 100%; }
+.varview-side-foot { padding: 8px; border-top: 1px solid var(--line); }
+.varview-groups { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 8px; }
+.varview .varview-groups button, .varview .var-collections > button { border: none; background: none; min-height: 0; color: inherit; cursor: pointer; }
+.varview-groups > button.var-group { text-align: left; padding: 3px 8px; border-radius: 4px; border: 1px solid transparent; }
+.varview-groups .var-group-item { display: flex; align-items: center; border-radius: 4px; border: 1px solid transparent; }
+.varview-groups .var-group-item button.var-group { flex: 1; min-width: 0; text-align: left; padding: 3px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+.varview-groups .var-group-item:hover, .varview-groups > button.var-group:hover { background: var(--colorSubtleBackgroundHover); }
+.varview-groups .var-group-item.on, .varview-groups > button.var-group.on, .varview-side .var-collections > button.on { background: var(--colorSubtleBackgroundSelected); font-weight: 600; }
+.varview-groups .var-twisty { flex: none; width: 16px; height: 16px; padding: 0; display: inline-grid; place-items: center; }
+.varview-groups .drop-into, .var-table tr.drop-into td { outline: 2px solid var(--colorBrandStroke1); outline-offset: -2px; }
+.varview-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; overflow: auto; }
+.varview-toolbar { display: flex; align-items: center; gap: 8px; }
+.varview-title { font-size: 13px; }
+.varview-scroll { flex: 1; min-height: 0; }
+.varview-add { padding: 6px 0; }
+.varview-result h3 { margin: 12px 0 4px; font-size: 12px; color: var(--colorNeutralForeground2); }
+.varview-table { width: auto; min-width: 100%; }
+.varview-table th.var-name-col { min-width: 260px; }
+.varview-table th.var-mode-col { min-width: 200px; cursor: grab; }
+.varview-table th.var-mode-col.drop-before { box-shadow: inset 2px 0 0 var(--colorBrandStroke1); }
+.varview-table th .var-mode-name { display: inline-block; padding: 2px 0; }
+.varview-table th.var-add-col, .varview-table td.var-add-col { width: 32px; }
+.varview-table tr.var-row { cursor: default; }
+.varview-table tr.var-row:hover > td { background: var(--colorNeutralBackground1Hover); }
+.varview-table tr.var-row.sel > td { background: var(--colorBrandBackground2); }
+.varview-table tr.var-row.drop-before > td { box-shadow: inset 0 2px 0 var(--colorBrandStroke1); }
+.varview-table tr.var-row.drop-after > td { box-shadow: inset 0 -2px 0 var(--colorBrandStroke1); }
+.varview-table td.var-name-cell { display: flex; align-items: center; gap: 2px; min-height: 28px; user-select: none; }
+.varview-table .var-name { overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+.varview-table .var-type { margin-left: 4px; }
+.varview-table .var-grip { flex: none; width: 14px; height: 14px; color: var(--muted); cursor: grab; opacity: 0; }
+.varview-table tr:hover .var-grip { opacity: 1; }
+.varview-table tr.deprecated .var-name { text-decoration: line-through; color: var(--colorNeutralForeground3); }
+.var-deprecated, .bind-deprecated { flex: none; margin-left: 6px; padding: 0 5px; border-radius: 8px; font-size: 10px; line-height: 16px; background: var(--colorPaletteYellowBackground2); color: var(--colorPaletteYellowForeground2); }
+.bind-name.deprecated { color: var(--colorNeutralForeground3); }
+.varview .var-hover { opacity: 0; }
+.varview tr:hover .var-hover, .varview th:hover .var-hover, .varview .var-hover:focus-visible, .varview .var-hover[aria-expanded="true"] { opacity: 1; }
+.varview .var-value { min-height: 24px; }
+.varview .var-value .alias-chip { flex: none; max-width: 200px; }
+.varview .var-value .bezier { width: 150px; }
+.varview .var-value select.var-easing { max-width: 170px; }
+.varview .var-curve { flex: none; color: var(--colorNeutralForeground2); }
+.varview .var-details .var-deprecation .row { display: flex; align-items: center; gap: 6px; }
+.varview-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+.varview-empty p { max-width: 480px; margin: 0 0 8px; }
+.varview-empty h3 { margin: 0; font-size: 16px; }
+.varview-empty .row { display: flex; gap: 8px; }
+.varview-empty-icon { width: 40px; height: 40px; color: var(--muted); }
+.proto-bound { display: inline-flex; align-items: center; gap: 2px; min-width: 120px; max-width: 200px; }
+@media (max-width: 700px) {
+  .varview-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .varview-side { max-height: 30vh; border-right: none; border-bottom: 1px solid var(--line); }
+  .varview-search { width: 40vw; }
+}
