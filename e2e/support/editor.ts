@@ -18,9 +18,16 @@ const NAMED: Record<string, string> = {
   "<": "Shift+Comma", ">": "Shift+Period", "\\": "Backslash",
 };
 
+/**
+ * Mac-Kürzel mit ⌃⌥, die unter Windows/Linux anders liegen (dort ist ⌃⌥ dasselbe wie Mod+Alt, siehe
+ * apps/web/src/shortcuts.ts): die Szenarien schreiben die Mac-Fassung, gedrückt wird die der Plattform.
+ */
+const NICHT_MAC: Record<string, string> = { "⌃⌥K": "⌃⌥⇧K", "⌃⌥T": "⌃⌥⇧T", "⌃⌥H": "⌥⇧H", "⌃⌥V": "⌥⇧V" };
+
 /** „⇧⌘G“ → „Shift+ControlOrMeta+KeyG“; Buchstaben und Ziffern über ihre Lage (KeyX/DigitN) */
 export function taste(kuerzel: string): string {
   let rest = kuerzel.trim();
+  if (process.platform !== "darwin") rest = NICHT_MAC[rest] ?? rest;
   const mods: string[] = [];
   while (rest.length > 1 && MOD[rest[0]!]) { mods.push(MOD[rest[0]!]!); rest = rest.slice(1); }
   let key: string;

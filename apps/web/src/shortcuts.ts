@@ -49,8 +49,9 @@ export const COMMANDS: CommandInfo[] = [
   c("edit.find", "Suchen und Ersetzen", "Bearbeiten", "Mod+f"),
   c("edit.editText", "Text bearbeiten bzw. Kinder auswählen", "Bearbeiten", "Enter"),
   c("edit.palette", "Befehle und KI", "Bearbeiten", "Mod+k"),
-  // ⇧⌘K platziert wie in Figma ein Bild; der KI-Chat liegt seit Welle 6.7 auf ⌃⌥K
-  c("edit.aiChat", "KI-Chat ein-/ausblenden", "Bearbeiten", "Ctrl+Alt+k"),
+  // ⇧⌘K platziert wie in Figma ein Bild; der KI-Chat liegt seit Welle 6.7 auf ⌃⌥K. Unter Windows/Linux ist Strg+Alt+K
+  // „Komponente erstellen“ (Mod = Strg), dort daher Strg+Alt+Umschalt+K
+  c("edit.aiChat", "KI-Chat ein-/ausblenden", "Bearbeiten", IS_MAC ? "Ctrl+Alt+k" : "Ctrl+Alt+Shift+k"),
   // Auswahl
   c("select.all", "Alles auswählen", "Auswahl", "Mod+a"),
   c("select.none", "Auswahl aufheben", "Auswahl", "Escape"),
@@ -99,10 +100,12 @@ export const COMMANDS: CommandInfo[] = [
   c("align.top", "Oben ausrichten", "Anordnen", "Alt+w"),
   c("align.vcenter", "Vertikal zentrieren", "Anordnen", "Alt+v"),
   c("align.bottom", "Unten ausrichten", "Anordnen", "Alt+s"),
-  // wie in Figma ⌃⌥H/⌃⌥V; die bisherigen ⌥⇧H/⌥⇧V gelten weiter
-  c("align.horizontal", "Horizontal verteilen", "Anordnen", "Ctrl+Alt+h", "Alt+Shift+h"),
-  c("align.vertical", "Vertikal verteilen", "Anordnen", "Ctrl+Alt+v", "Alt+Shift+v"),
-  c("align.tidy", "Aufräumen", "Anordnen", "Ctrl+Alt+t"),
+  // Mac wie in Figma ⌃⌥H/⌃⌥V, die bisherigen ⌥⇧H/⌥⇧V gelten weiter. Unter Windows/Linux ist ⌃⌥ dasselbe wie Mod+Alt
+  // (Strg+Alt+V = Eigenschaften einfügen, Strg+Alt+T = Text zentrieren): dort nur Alt+Umschalt+H/V wie in Figma unter
+  // Windows, Aufräumen auf Strg+Alt+Umschalt+T
+  c("align.horizontal", "Horizontal verteilen", "Anordnen", ...(IS_MAC ? ["Ctrl+Alt+h"] : []), "Alt+Shift+h"),
+  c("align.vertical", "Vertikal verteilen", "Anordnen", ...(IS_MAC ? ["Ctrl+Alt+v"] : []), "Alt+Shift+v"),
+  c("align.tidy", "Aufräumen", "Anordnen", IS_MAC ? "Ctrl+Alt+t" : "Ctrl+Alt+Shift+t"),
   c("shape.union", "Vereinigen", "Anordnen", "Alt+Shift+u"),
   c("shape.subtract", "Subtrahieren", "Anordnen", "Alt+Shift+s"),
   c("shape.intersect", "Schnittmenge", "Anordnen", "Alt+Shift+i"),
