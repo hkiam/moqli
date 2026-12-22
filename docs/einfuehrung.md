@@ -65,4 +65,5 @@ und durch rund 2.400 Unit-Tests und eine Gherkin-Suite für die Oberfläche abge
 - Mehrere Server-Instanzen hinter einem Lastverteiler werden noch nicht unterstützt; ein Server
   bedient aber problemlos ein Team.
 
-Fehler und Fragen gerne als [Issue auf GitHub](https://github.com/hkiam/moqli/issues).
+Moqli ist Open Source unter der GNU AGPL 3.0. Fehler und Fragen gerne als
+[Issue auf GitHub](https://github.com/hkiam/moqli/issues).

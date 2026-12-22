@@ -1,1 +1,1 @@
-{"name":"@moqli/fidelity","version":"0.0.0","private":true,"type":"module","dependencies":{"@moqli/io-figma":"^0.0.0","@moqli/render":"^0.0.0","@types/pngjs":"^6.0.5","pixelmatch":"^8.0.0","pngjs":"^7.0.0"}}
+{"name":"@moqli/fidelity","version":"0.0.0","license":"AGPL-3.0-or-later","private":true,"type":"module","dependencies":{"@moqli/io-figma":"^0.0.0","@moqli/render":"^0.0.0","@types/pngjs":"^6.0.5","pixelmatch":"^8.0.0","pngjs":"^7.0.0"}}

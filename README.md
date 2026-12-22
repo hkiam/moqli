@@ -145,4 +145,11 @@ Mehr dazu unter [Mitentwickeln](https://hkiam.github.io/moqli/entwicklung/).
 
 ## Lizenz
 
-Noch offen.
+Moqli steht unter der [GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0-or-later).
+
+Das heißt: Moqli darf jeder kostenlos nutzen, verändern und betreiben, auch im Unternehmen.
+Wer eine veränderte Fassung anderen als Dienst über das Netz anbietet, muss den geänderten
+Quellcode den Nutzerinnen und Nutzern dieses Dienstes zugänglich machen.
+
+Mitgelieferte Fremdbestandteile behalten ihre eigenen Lizenzen, unter anderem die Symbole von
+[Lucide](https://lucide.dev) (ISC) sowie die Schriften Inter und Roboto (SIL Open Font License).

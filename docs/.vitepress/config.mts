@@ -78,6 +78,6 @@ export default defineConfig({
     sidebarMenuLabel: "Menü",
     returnToTopLabel: "Nach oben",
     notFound: { title: "Seite nicht gefunden", quote: "Diese Seite gibt es nicht (mehr).", linkText: "Zur Startseite" },
-    footer: { message: "Moqli – ein privates Projekt, selbst gehostet." },
+    footer: { message: "Veröffentlicht unter der GNU AGPL 3.0." },
   },
 });
